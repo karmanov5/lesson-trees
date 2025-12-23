@@ -1,0 +1,113 @@
+
+        body { font-family: 'Nunito', sans-serif; }
+        .slide-enter { animation: slideIn 0.5s ease-out forwards; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Custom scrollbar for mobile niceness */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+        /* Tree connector lines for pure CSS trees */
+        .tf-tree {
+            display: flex;
+            justify-content: center;
+        }
+        .tf-tree ul {
+            display: flex;
+            padding-top: 20px; 
+            position: relative;
+        }
+        .tf-tree li {
+            list-style-type: none;
+            position: relative;
+            padding: 20px 5px 0 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* Connectors */
+        .tf-tree li::before, .tf-tree li::after {
+            content: '';
+            position: absolute; top: 0; right: 50%;
+            border-top: 2px solid #cbd5e1;
+            width: 50%; height: 20px;
+        }
+        .tf-tree li::after {
+            right: auto; left: 50%;
+            border-left: 2px solid #cbd5e1;
+        }
+        .tf-tree li:only-child::after, .tf-tree li:only-child::before {
+            display: none;
+        }
+        .tf-tree li:only-child { padding-top: 0; }
+        .tf-tree li:first-child::before, .tf-tree li:last-child::after {
+            border: 0 none;
+        }
+        .tf-tree li:last-child::before{
+            border-right: 2px solid #cbd5e1;
+            border-radius: 0 5px 0 0;
+        }
+        .tf-tree li:first-child::after{
+            border-radius: 5px 0 0 0;
+        }
+        /* Connector down from parent */
+        .tf-tree ul ul::before{
+            content: '';
+            position: absolute; top: 0; left: 50%;
+            border-left: 2px solid #cbd5e1;
+            width: 0; height: 20px;
+        }
+        
+        /* Tree Node Styles */
+        .tree-node {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            font-size: 0.875rem;
+            z-index: 10;
+            position: relative;
+            background-color: white;
+            border-width: 2px;
+        }
+        .tree-label {
+            font-size: 0.65rem;
+            margin-top: 0.25rem;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.1;
+        }
+        .tree-leaf {
+            background-color: #dcfce7;
+            border-color: #86efac;
+            padding: 0 0.5rem;
+            border-radius: 0.25rem;
+            font-family: monospace;
+            width: auto;
+            height: auto;
+            min-height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+        .move-label {
+            position: absolute;
+            top: -15px;
+            background: white;
+            padding: 0 4px;
+            font-size: 10px;
+            color: #6366f1;
+            border: 1px solid #e0e7ff;
+            border-radius: 4px;
+            white-space: nowrap;
+            z-index: 20;
+        }
+    
